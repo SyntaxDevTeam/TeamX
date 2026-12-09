@@ -72,6 +72,12 @@ jobs:
           name: TeamX
           path: ${{ env.BUILD_JAR_DIR }}/${{ steps.package.outputs.jar-name }}
           if-no-files-found: error
+      - name: Upload permission catalog
+        uses: actions/upload-artifact@v7
+        with:
+          name: TeamX-permission-catalog
+          path: build/catalog/permissions.json
+          if-no-files-found: error
 
   publish:
     name: Publish teamx / paper
@@ -89,6 +95,11 @@ jobs:
         with:
           artifact-ids: ${{ needs.verify.outputs.artifact-id }}
           path: ${{ env.BUILD_JAR_DIR }}
+      - name: Download permission catalog
+        uses: actions/download-artifact@v8
+        with:
+          name: TeamX-permission-catalog
+          path: build/catalog
       - name: Publish artifact to Build Explorer v2
         env:
           BUILD_CI_TOKEN: ${{ secrets.BUILD_CI_TOKEN }}
