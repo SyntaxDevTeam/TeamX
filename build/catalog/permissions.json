@@ -1,0 +1,303 @@
+{
+  "schema": 2,
+  "plugin": "TeamX",
+  "version": "1.0.0-SNAPSHOT",
+  "namespace": "teamx",
+  "defaultsToken": "@defaults",
+  "categories": [
+    {
+      "id": "clan",
+      "name": {
+        "pl": "Klan – podstawowe",
+        "en": "Clan basics"
+      }
+    },
+    {
+      "id": "manage",
+      "name": {
+        "pl": "Zarządzanie klanem",
+        "en": "Clan management"
+      }
+    },
+    {
+      "id": "power",
+      "name": {
+        "pl": "Siła klanu",
+        "en": "Clan power"
+      }
+    },
+    {
+      "id": "admin",
+      "name": {
+        "pl": "Administracja",
+        "en": "Administration"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "node": "teamx.fees.bypass",
+      "category": "admin",
+      "default": "op",
+      "description": {
+        "pl": "Zwalnia z opłat za zmianę nazwy i tagu klanu.",
+        "en": "Bypass fees for clan name and tag changes."
+      }
+    },
+    {
+      "node": "teamx.cmd.team",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "Pozwala używać /team; każda podkomenda wymaga jeszcze własnego uprawnienia.",
+        "en": "Use /team; every subcommand also needs its own permission."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.help",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "Pozwala otworzyć /team help.",
+        "en": "Open /team help."
+      }
+    },
+    {
+      "node": "teamx.cmd.basic",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "Podstawowe podkomendy /team – home, chat, ping, accept, deny, leave.",
+        "en": "Use the basic /team subcommands (home, chat, ping, accept, deny, leave)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.creator",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "Podkomendy zarządzania klanem – create, invite, kick, rename, tag, description, format, rank, specialization, sethome, delhome, delete.",
+        "en": "Use the clan management subcommands (create, invite, kick, rename, tag, description, format, rank, specialization, sethome, delhome, delete)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.home",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team home bez teamx.cmd.basic – teleport do domu klanu.",
+        "en": "/team home without teamx.cmd.basic - Teleport to the clan home."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.chat",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team chat bez teamx.cmd.basic – czat klanu.",
+        "en": "/team chat without teamx.cmd.basic - Write in the clan chat."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.ping",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team ping bez teamx.cmd.basic – pingowanie członków klanu.",
+        "en": "/team ping without teamx.cmd.basic - Ping the clan members."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.accept",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team accept bez teamx.cmd.basic – przyjęcie zaproszenia do klanu.",
+        "en": "/team accept without teamx.cmd.basic - Accept a clan invitation."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.deny",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team deny bez teamx.cmd.basic – odrzucenie zaproszenia.",
+        "en": "/team deny without teamx.cmd.basic - Decline a clan invitation."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.leave",
+      "category": "clan",
+      "default": "op",
+      "description": {
+        "pl": "/team leave bez teamx.cmd.basic – opuszczenie klanu.",
+        "en": "/team leave without teamx.cmd.basic - Leave the clan."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.create",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team create bez teamx.cmd.team.creator – zakładanie klanu.",
+        "en": "/team create without teamx.cmd.team.creator - Create a clan."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.delete",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team delete bez teamx.cmd.team.creator – usunięcie własnego klanu (lider).",
+        "en": "/team delete without teamx.cmd.team.creator - Delete your clan (clan leadership)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.invite",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team invite bez teamx.cmd.team.creator – zapraszanie do klanu.",
+        "en": "/team invite without teamx.cmd.team.creator - Invite players to the clan."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.kick",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team kick bez teamx.cmd.team.creator – usuwanie członków klanu.",
+        "en": "/team kick without teamx.cmd.team.creator - Remove members from the clan."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.rename",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team rename bez teamx.cmd.team.creator – zmiana nazwy klanu.",
+        "en": "/team rename without teamx.cmd.team.creator - Rename the clan."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.tag",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team tag bez teamx.cmd.team.creator – zmiana tagu klanu.",
+        "en": "/team tag without teamx.cmd.team.creator - Change the clan tag."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.description",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team description bez teamx.cmd.team.creator – zmiana opisu klanu.",
+        "en": "/team description without teamx.cmd.team.creator - Change the clan description."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.format",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team format bez teamx.cmd.team.creator – zmiana formatowania klanu.",
+        "en": "/team format without teamx.cmd.team.creator - Change the clan formatting."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.rank",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team rank bez teamx.cmd.team.creator – nadawanie rang w klanie (lider).",
+        "en": "/team rank without teamx.cmd.team.creator - Assign clan ranks (clan leadership)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.specialization",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team specialization bez teamx.cmd.team.creator – nadawanie specjalizacji (lider).",
+        "en": "/team specialization without teamx.cmd.team.creator - Assign or clear specializations (clan leadership)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.sethome",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team sethome bez teamx.cmd.team.creator – ustawianie domu klanu (Założyciel lub Mistrz).",
+        "en": "/team sethome without teamx.cmd.team.creator - Set the clan home (Founder or Master)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.delhome",
+      "category": "manage",
+      "default": "op",
+      "description": {
+        "pl": "/team delhome bez teamx.cmd.team.creator – usuwanie domu klanu (Założyciel lub Mistrz).",
+        "en": "/team delhome without teamx.cmd.team.creator - Remove the clan home (Founder or Master)."
+      }
+    },
+    {
+      "node": "teamx.cmd.team.admin",
+      "category": "admin",
+      "default": "op",
+      "description": {
+        "pl": "Pozwala zarządzać każdym klanem (/team admin); zwalnia też z opłat.",
+        "en": "Manage any clan with /team admin; also waives rename and tag fees."
+      }
+    },
+    {
+      "node": "teamx.cmd.ltx",
+      "category": "admin",
+      "default": "op",
+      "description": {
+        "pl": "Pozwala używać /teamx (/ltx) – wersja i przeładowanie.",
+        "en": "Use /teamx (/ltx) - version and reload."
+      }
+    },
+    {
+      "node": "teamx.power.star_one",
+      "category": "power",
+      "default": "op",
+      "description": {
+        "pl": "Jedna gwiazdka siły – dodaje 1 do siły klanu.",
+        "en": "One power star - adds 1 to the clan power."
+      }
+    },
+    {
+      "node": "teamx.power.star_two",
+      "category": "power",
+      "default": "op",
+      "description": {
+        "pl": "Dwie gwiazdki siły – dodają 2 do siły klanu.",
+        "en": "Two power stars - adds 2 to the clan power."
+      }
+    },
+    {
+      "node": "teamx.power.star_three",
+      "category": "power",
+      "default": "op",
+      "description": {
+        "pl": "Trzy gwiazdki siły – dodają 3 do siły klanu.",
+        "en": "Three power stars - adds 3 to the clan power."
+      }
+    }
+  ],
+  "templates": [
+    {
+      "name": "player",
+      "include": [],
+      "permissions": ["teamx.cmd.team", "teamx.cmd.team.help", "teamx.cmd.basic", "teamx.cmd.team.creator"]
+    },
+    {
+      "name": "admin",
+      "include": ["player"],
+      "permissions": ["teamx.cmd.team.admin", "teamx.cmd.ltx", "teamx.fees.bypass"]
+    }
+  ]
+}

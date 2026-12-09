@@ -1,0 +1,114 @@
+# Permission catalog metadata for the role generator on SyntaxDevTeam.pl.
+# Permissions, their `default` and English descriptions come from src/main/resources/paper-plugin.yml
+# (the one source). This file adds categories, Polish descriptions and ready roles.
+# Format: https://github.com/SyntaxDevTeam/sdt-gradle-plugins (permission-catalog).
+
+categories:
+  - id: clan
+    name: { pl: Klan – podstawowe, en: Clan basics }
+  - id: manage
+    name: { pl: Zarządzanie klanem, en: Clan management }
+  - id: power
+    name: { pl: Siła klanu, en: Clan power }
+  - id: admin
+    name: { pl: Administracja, en: Administration }
+
+# TeamCommand checks teamx.cmd.team.<subcommand>; every subcommand is declared in paper-plugin.yml.
+patterns:
+  teamx.cmd.team.<subcommand>:
+    category: clan
+    pl: Dostęp do pojedynczej podkomendy /team.
+
+permissions:
+  teamx.cmd.team:
+    category: clan
+    pl: Pozwala używać /team; każda podkomenda wymaga jeszcze własnego uprawnienia.
+  teamx.cmd.team.help:
+    category: clan
+    pl: Pozwala otworzyć /team help.
+  teamx.cmd.basic:
+    category: clan
+    pl: Podstawowe podkomendy /team – home, chat, ping, accept, deny, leave.
+  teamx.cmd.team.creator:
+    category: manage
+    pl: Podkomendy zarządzania klanem – create, invite, kick, rename, tag, description, format, rank, specialization, sethome, delhome, delete.
+  teamx.cmd.team.home:
+    category: clan
+    pl: /team home bez teamx.cmd.basic – teleport do domu klanu.
+  teamx.cmd.team.chat:
+    category: clan
+    pl: /team chat bez teamx.cmd.basic – czat klanu.
+  teamx.cmd.team.ping:
+    category: clan
+    pl: /team ping bez teamx.cmd.basic – pingowanie członków klanu.
+  teamx.cmd.team.accept:
+    category: clan
+    pl: /team accept bez teamx.cmd.basic – przyjęcie zaproszenia do klanu.
+  teamx.cmd.team.deny:
+    category: clan
+    pl: /team deny bez teamx.cmd.basic – odrzucenie zaproszenia.
+  teamx.cmd.team.leave:
+    category: clan
+    pl: /team leave bez teamx.cmd.basic – opuszczenie klanu.
+  teamx.cmd.team.create:
+    category: manage
+    pl: /team create bez teamx.cmd.team.creator – zakładanie klanu.
+  teamx.cmd.team.delete:
+    category: manage
+    pl: /team delete bez teamx.cmd.team.creator – usunięcie własnego klanu (lider).
+  teamx.cmd.team.invite:
+    category: manage
+    pl: /team invite bez teamx.cmd.team.creator – zapraszanie do klanu.
+  teamx.cmd.team.kick:
+    category: manage
+    pl: /team kick bez teamx.cmd.team.creator – usuwanie członków klanu.
+  teamx.cmd.team.rename:
+    category: manage
+    pl: /team rename bez teamx.cmd.team.creator – zmiana nazwy klanu.
+  teamx.cmd.team.tag:
+    category: manage
+    pl: /team tag bez teamx.cmd.team.creator – zmiana tagu klanu.
+  teamx.cmd.team.description:
+    category: manage
+    pl: /team description bez teamx.cmd.team.creator – zmiana opisu klanu.
+  teamx.cmd.team.format:
+    category: manage
+    pl: /team format bez teamx.cmd.team.creator – zmiana formatowania klanu.
+  teamx.cmd.team.rank:
+    category: manage
+    pl: /team rank bez teamx.cmd.team.creator – nadawanie rang w klanie (lider).
+  teamx.cmd.team.specialization:
+    category: manage
+    pl: /team specialization bez teamx.cmd.team.creator – nadawanie specjalizacji (lider).
+  teamx.cmd.team.sethome:
+    category: manage
+    pl: /team sethome bez teamx.cmd.team.creator – ustawianie domu klanu (Założyciel lub Mistrz).
+  teamx.cmd.team.delhome:
+    category: manage
+    pl: /team delhome bez teamx.cmd.team.creator – usuwanie domu klanu (Założyciel lub Mistrz).
+  teamx.power.star_one:
+    category: power
+    pl: Jedna gwiazdka siły – dodaje 1 do siły klanu.
+  teamx.power.star_two:
+    category: power
+    pl: Dwie gwiazdki siły – dodają 2 do siły klanu.
+  teamx.power.star_three:
+    category: power
+    pl: Trzy gwiazdki siły – dodają 3 do siły klanu.
+  teamx.fees.bypass:
+    category: admin
+    pl: Zwalnia z opłat za zmianę nazwy i tagu klanu.
+  teamx.cmd.team.admin:
+    category: admin
+    pl: Pozwala zarządzać każdym klanem (/team admin); zwalnia też z opłat.
+  teamx.cmd.ltx:
+    category: admin
+    pl: Pozwala używać /teamx (/ltx) – wersja i przeładowanie.
+
+templates:
+  - name: player
+    include: []
+    permissions: [teamx.cmd.team, teamx.cmd.team.help, teamx.cmd.basic, teamx.cmd.team.creator]
+  - name: admin
+    include: [player]
+    permissions: [teamx.cmd.team.admin, teamx.cmd.ltx, teamx.fees.bypass]
