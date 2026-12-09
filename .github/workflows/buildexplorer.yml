@@ -45,7 +45,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
       - name: Build plugin and run tests
         run: |
-          ./gradlew clean build --console=plain --no-daemon --max-workers=1 \
+          ./gradlew clean generatePermissionCatalog build --console=plain --no-daemon --max-workers=1 \
             '-Dorg.gradle.jvmargs=-Xmx768m -XX:MaxMetaspaceSize=384m -XX:ActiveProcessorCount=2' \
             -Pkotlin.compiler.execution.strategy=in-process
       - name: Select the plugin JAR
@@ -188,3 +188,12 @@ jobs:
             -H "X-Build-Token: ${BUILD_CI_TOKEN}" \
             -F "metadata=<build-info.json;type=application/json" \
             -F "artifact=@${jar};filename=${filename};type=application/java-archive"
+
+          # Permission catalog for the role generator (pl.syntaxdevteam.permission-catalog), after the JAR.
+          catalog="build/catalog/permissions.json"
+          test -f "${catalog}" || { echo "Missing ${catalog}." >&2; exit 1; }
+          curl --fail-with-body \
+            -X POST "${MINI_PORTAL_URL}/api/v2/builds/ci/${BUILD_PROJECT}/permissions" \
+            -H "X-Build-Token: ${BUILD_CI_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data-binary "@${catalog}"
