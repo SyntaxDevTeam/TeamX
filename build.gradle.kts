@@ -5,6 +5,13 @@ plugins {
     id("io.papermc.hangar-publish-plugin") version "0.1.3"
     id("xyz.jpenilla.run-paper") version "3.1.0"
     id("pl.syntaxdevteam.plugindeployer") version "1.0.2"
+    id("pl.syntaxdevteam.permission-catalog") version "1.1.0"
+}
+
+// Permission catalog for the role generator on SyntaxDevTeam.pl; paper-plugin.yml is the one source.
+permissionCatalog {
+    pluginName.set("TeamX")
+    namespace.set("teamx")
 }
 
 group = "pl.syntaxdevteam"

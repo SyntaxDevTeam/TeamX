@@ -52,3 +52,84 @@ permissions:
   teamx.fees.bypass:
     description: Bypass fees for clan name and tag changes.
     default: op
+  teamx.cmd.team:
+    description: Use /team; every subcommand also needs its own permission.
+    default: op
+  teamx.cmd.team.help:
+    description: Open /team help.
+    default: op
+  teamx.cmd.basic:
+    description: Use the basic /team subcommands (home, chat, ping, accept, deny, leave).
+    default: op
+  teamx.cmd.team.creator:
+    description: Use the clan management subcommands (create, invite, kick, rename, tag, description, format, rank, specialization, sethome, delhome, delete).
+    default: op
+  teamx.cmd.team.home:
+    description: /team home without teamx.cmd.basic - Teleport to the clan home.
+    default: op
+  teamx.cmd.team.chat:
+    description: /team chat without teamx.cmd.basic - Write in the clan chat.
+    default: op
+  teamx.cmd.team.ping:
+    description: /team ping without teamx.cmd.basic - Ping the clan members.
+    default: op
+  teamx.cmd.team.accept:
+    description: /team accept without teamx.cmd.basic - Accept a clan invitation.
+    default: op
+  teamx.cmd.team.deny:
+    description: /team deny without teamx.cmd.basic - Decline a clan invitation.
+    default: op
+  teamx.cmd.team.leave:
+    description: /team leave without teamx.cmd.basic - Leave the clan.
+    default: op
+  teamx.cmd.team.create:
+    description: /team create without teamx.cmd.team.creator - Create a clan.
+    default: op
+  teamx.cmd.team.delete:
+    description: /team delete without teamx.cmd.team.creator - Delete your clan (clan leadership).
+    default: op
+  teamx.cmd.team.invite:
+    description: /team invite without teamx.cmd.team.creator - Invite players to the clan.
+    default: op
+  teamx.cmd.team.kick:
+    description: /team kick without teamx.cmd.team.creator - Remove members from the clan.
+    default: op
+  teamx.cmd.team.rename:
+    description: /team rename without teamx.cmd.team.creator - Rename the clan.
+    default: op
+  teamx.cmd.team.tag:
+    description: /team tag without teamx.cmd.team.creator - Change the clan tag.
+    default: op
+  teamx.cmd.team.description:
+    description: /team description without teamx.cmd.team.creator - Change the clan description.
+    default: op
+  teamx.cmd.team.format:
+    description: /team format without teamx.cmd.team.creator - Change the clan formatting.
+    default: op
+  teamx.cmd.team.rank:
+    description: /team rank without teamx.cmd.team.creator - Assign clan ranks (clan leadership).
+    default: op
+  teamx.cmd.team.specialization:
+    description: /team specialization without teamx.cmd.team.creator - Assign or clear specializations (clan leadership).
+    default: op
+  teamx.cmd.team.sethome:
+    description: /team sethome without teamx.cmd.team.creator - Set the clan home (Founder or Master).
+    default: op
+  teamx.cmd.team.delhome:
+    description: /team delhome without teamx.cmd.team.creator - Remove the clan home (Founder or Master).
+    default: op
+  teamx.cmd.team.admin:
+    description: Manage any clan with /team admin; also waives rename and tag fees.
+    default: op
+  teamx.cmd.ltx:
+    description: Use /teamx (/ltx) - version and reload.
+    default: op
+  teamx.power.star_one:
+    description: One power star - adds 1 to the clan power.
+    default: op
+  teamx.power.star_two:
+    description: Two power stars - adds 2 to the clan power.
+    default: op
+  teamx.power.star_three:
+    description: Three power stars - adds 3 to the clan power.
+    default: op
